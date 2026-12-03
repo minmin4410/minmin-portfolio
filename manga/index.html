@@ -108,6 +108,10 @@ h2{font-size:20px;margin:28px 0 12px}
 .nxl{margin:4cqw 0 0;font-size:3.6cqw;color:#a3122a;font-weight:700}
 .nxe{margin:.5cqw 0 3cqw;font-size:4.6cqw;font-weight:900;color:#111}
 .nxb{background:#a3122a;border-color:#a3122a;color:#fff;font-size:max(15px,4cqw);padding:0 6cqw;min-height:44px}
+.shr{width:100%;margin:0 0 3cqw;display:flex;flex-direction:column;align-items:center}.shr img{width:100%;display:block;border-radius:1cqw;box-shadow:0 1.5cqw 3cqw -1cqw #0006}
+.shu{margin:1.6cqw 0 1cqw;font-size:max(10px,2.5cqw);color:#555;word-break:break-all;user-select:all}
+.cpb{background:#111;border-color:#111;color:#fff;font-size:max(13px,3.2cqw);min-height:40px;padding:0 5cqw}
+.endc .nxc{width:30%}.nxt{display:flex;flex-direction:column;align-items:center}.nxr{flex-direction:row;gap:4cqw;justify-content:center}.nxr .nxc{width:24%;flex:none}.nxr .nxt{align-items:flex-start;text-align:left}.nxr .nxl{margin-top:0}.nxr .nxe{font-size:4cqw}.endc .endt{margin:.5cqw 0 3cqw;font-size:12cqw}
 .shb{margin-top:3cqw;border-color:#999;color:#333;font-size:max(14px,3.4cqw);min-height:44px}
 .hint{font-size:12px;color:#888;text-align:center;padding-bottom:6px}
 /* フォーム */
@@ -201,13 +205,21 @@ function frameOf(it){
  return{aw:.707,ah:1,html:pageHTML(sp,it.pi,b)};
 }
 function nextOf(b){const key=x=>x.series||x.title;const list=all().filter(x=>key(x)===key(b));const i=list.findIndex(x=>x.id===b.id);return i>=0?list[i+1]:null}
+const PUB='https://minmin4410.github.io/minmin-portfolio/manga/';
+function epURL(b){return PUB+b.id+'/'}
+function copyText(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent='コピーしました ✓';setTimeout(()=>btn.textContent=o,1600)}};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fb());return}}catch(e){}
+ fb();function fb(){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){prompt('このURLをコピーしてください',t)}ta.remove()}}
 function endHTML(){
  const b=R.b,n=nextOf(b);
+ const pubd=b.cover&&b.spreads&&b.spreads.every(s=>s.img);
  return `<div class="pg endc"><div class="endin">
   <p class="endk">${esc(b.episode||b.title)}</p><p class="endt">完</p>
-  ${n?`<div class="nx"><div class="nxc" style="aspect-ratio:${n.cw||2}/${n.ch||3}">${coverHTML(n)}</div>
-   <p class="nxl">次の話</p><p class="nxe">${esc(n.episode||n.title)}</p>
-   <button class="nxb" data-open="${esc(n.id)}">次の話を読む ‹</button></div>`
+  ${pubd?`<div class="shr"><img src="${esc(b.id)}/banner.png" alt="${esc(b.title)} ${esc(b.episode||'')}" onerror="this.style.display='none'" draggable="false">
+   <p class="shu">${esc(epURL(b))}</p><button class="cpb" data-copy="${esc(epURL(b))}">この話のリンクをコピー</button></div>`:''}
+  ${n?`<div class="nx${pubd?' nxr':''}"><div class="nxc" style="aspect-ratio:${n.cw||2}/${n.ch||3}">${coverHTML(n)}</div>
+   <div class="nxt"><p class="nxl">次の話</p><p class="nxe">${esc(n.episode||n.title)}</p>
+   <button class="nxb" data-open="${esc(n.id)}">次の話を読む ‹</button></div></div>`
   :`<p class="nxl" style="margin-top:8cqw">次の話は準備中です</p>`}
   <button class="shb" data-close="1">本棚に戻る</button></div></div>`;
 }
@@ -356,6 +368,7 @@ function route(){
 }
 addEventListener('hashchange',()=>{if(R&&location.hash.slice(1)===R.b.id)return;R=null;drawReader();route()});
 document.addEventListener('click',e=>{
+ const cb=e.target.closest('[data-copy]');if(cb){copyText(cb.dataset.copy,cb);return}
  const o=e.target.closest('[data-open]');if(o){openBook(o.dataset.open);return}
  const cz=e.target.closest('[data-close]');if(cz){closeReader();return}
  const c=e.target.closest('[data-copy]');if(c){navigator.clipboard.writeText($('#'+c.dataset.copy).textContent).then(()=>{c.textContent='コピーしました'},()=>{c.textContent='長押しで選択してコピーしてください'})}
