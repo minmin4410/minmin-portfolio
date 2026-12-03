@@ -130,5 +130,45 @@
   ],
   "cw": 1536,
   "ch": 2048
+ },
+ {
+  "id": "kokou-no-buruma-05",
+  "title": "孤高のブルマ",
+  "episode": "第5話　深夜の牛丼",
+  "author": "minmin",
+  "tagline": "美味いですねぇ",
+  "cover": "img/kokou-no-buruma-05-ep5-cover.jpg",
+  "cw": 1536,
+  "ch": 2048,
+  "spreads": [
+   {
+    "img": "img/kokou-no-buruma-05-ep5-s1.jpg",
+    "label": "見開き①　謎の疾走",
+    "w": 2016,
+    "h": 1344,
+    "gx": 1008
+   },
+   {
+    "img": "img/kokou-no-buruma-05-ep5-s2.jpg",
+    "label": "見開き②　ロボカニ亭、閉店〜さまよう夜",
+    "w": 2016,
+    "h": 1344,
+    "gx": 1008
+   },
+   {
+    "img": "img/kokou-no-buruma-05-ep5-s3.jpg",
+    "label": "見開き③　牛若のカウンター〜溜め",
+    "w": 2016,
+    "h": 1344,
+    "gx": 1006
+   },
+   {
+    "img": "img/kokou-no-buruma-05-ep5-s4.jpg",
+    "label": "見開き④　ドクン！〜空腹こそ最高の調味料",
+    "w": 2016,
+    "h": 1344,
+    "gx": 1011
+   }
+  ]
  }
 ]
